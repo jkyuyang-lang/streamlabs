@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "collections": [
+    {
+      "name": "Primitives",
+      "modes": ["Default"],
+      "variables": [
+        { "name": "color/neutral/50",  "type": "COLOR", "values": { "Default": "#E8E8EA" } },
+        { "name": "color/neutral/100", "type": "COLOR", "values": { "Default": "#B9B9BD" } },
+        { "name": "color/neutral/200", "type": "COLOR", "values": { "Default": "#8A8A90" } },
+        { "name": "color/neutral/300", "type": "COLOR", "values": { "Default": "#5B5B63" } },
+        { "name": "color/neutral/400", "type": "COLOR", "values": { "Default": "#3D3D44" } },
+        { "name": "color/neutral/500", "type": "COLOR", "values": { "Default": "#2A2A30" } },
+        { "name": "color/neutral/600", "type": "COLOR", "values": { "Default": "#1E1E26" } },
+        { "name": "color/neutral/700", "type": "COLOR", "values": { "Default": "#17171D" } },
+        { "name": "color/neutral/800", "type": "COLOR", "values": { "Default": "#101014" } },
+        { "name": "color/neutral/900", "type": "COLOR", "values": { "Default": "#09090D" } },
+        { "name": "color/neutral/950", "type": "COLOR", "values": { "Default": "#050508" } },
+
+        { "name": "color/mint/50",  "type": "COLOR", "values": { "Default": "#EDFDF7" } },
+        { "name": "color/mint/100", "type": "COLOR", "values": { "Default": "#C8F9E8" } },
+        { "name": "color/mint/200", "type": "COLOR", "values": { "Default": "#A5F8E0" } },
+        { "name": "color/mint/300", "type": "COLOR", "values": { "Default": "#80F5D2" } },
+        { "name": "color/mint/400", "type": "COLOR", "values": { "Default": "#5AE8BE" } },
+        { "name": "color/mint/500", "type": "COLOR", "values": { "Default": "#31C3A2" } },
+        { "name": "color/mint/600", "type": "COLOR", "values": { "Default": "#1FA88A" } },
+        { "name": "color/mint/700", "type": "COLOR", "values": { "Default": "#128079" } },
+        { "name": "color/mint/800", "type": "COLOR", "values": { "Default": "#0A5C57" } },
+        { "name": "color/mint/900", "type": "COLOR", "values": { "Default": "#053D39" } },
+
+        { "name": "color/teal/400", "type": "COLOR", "values": { "Default": "#26A69A" } },
+        { "name": "color/teal/500", "type": "COLOR", "values": { "Default": "#009688" } },
+
+        { "name": "color/coral/500", "type": "COLOR", "values": { "Default": "#FF4D3A" } },
+        { "name": "color/white",     "type": "COLOR", "values": { "Default": "#FFFFFF" } },
+        { "name": "color/black",     "type": "COLOR", "values": { "Default": "#000000" } },
+
+        { "name": "spacing/0",   "type": "FLOAT", "values": { "Default": 0 } },
+        { "name": "spacing/1",   "type": "FLOAT", "values": { "Default": 2 } },
+        { "name": "spacing/2",   "type": "FLOAT", "values": { "Default": 4 } },
+        { "name": "spacing/3",   "type": "FLOAT", "values": { "Default": 6 } },
+        { "name": "spacing/4",   "type": "FLOAT", "values": { "Default": 8 } },
+        { "name": "spacing/5",   "type": "FLOAT", "values": { "Default": 10 } },
+        { "name": "spacing/6",   "type": "FLOAT", "values": { "Default": 12 } },
+        { "name": "spacing/8",   "type": "FLOAT", "values": { "Default": 16 } },
+        { "name": "spacing/10",  "type": "FLOAT", "values": { "Default": 20 } },
+        { "name": "spacing/12",  "type": "FLOAT", "values": { "Default": 24 } },
+        { "name": "spacing/16",  "type": "FLOAT", "values": { "Default": 32 } },
+        { "name": "spacing/20",  "type": "FLOAT", "values": { "Default": 40 } },
+        { "name": "spacing/24",  "type": "FLOAT", "values": { "Default": 48 } },
+        { "name": "spacing/32",  "type": "FLOAT", "values": { "Default": 64 } },
+
+        { "name": "radius/none", "type": "FLOAT", "values": { "Default": 0 } },
+        { "name": "radius/xs",   "type": "FLOAT", "values": { "Default": 2 } },
+        { "name": "radius/sm",   "type": "FLOAT", "values": { "Default": 4 } },
+        { "name": "radius/md",   "type": "FLOAT", "values": { "Default": 8 } },
+        { "name": "radius/lg",   "type": "FLOAT", "values": { "Default": 12 } },
+        { "name": "radius/xl",   "type": "FLOAT", "values": { "Default": 16 } },
+        { "name": "radius/2xl",  "type": "FLOAT", "values": { "Default": 20 } },
+        { "name": "radius/full", "type": "FLOAT", "values": { "Default": 9999 } },
+
+        { "name": "size/icon/xs",   "type": "FLOAT", "values": { "Default": 12 } },
+        { "name": "size/icon/sm",   "type": "FLOAT", "values": { "Default": 16 } },
+        { "name": "size/icon/md",   "type": "FLOAT", "values": { "Default": 20 } },
+        { "name": "size/icon/lg",   "type": "FLOAT", "values": { "Default": 24 } },
+        { "name": "size/icon/xl",   "type": "FLOAT", "values": { "Default": 32 } },
+        { "name": "size/avatar/sm", "type": "FLOAT", "values": { "Default": 32 } },
+        { "name": "size/avatar/md", "type": "FLOAT", "values": { "Default": 40 } },
+        { "name": "size/avatar/lg", "type": "FLOAT", "values": { "Default": 56 } },
+        { "name": "size/avatar/xl", "type": "FLOAT", "values": { "Default": 72 } }
+      ]
+    },
+    {
+      "name": "Semantic",
+      "modes": ["Dark", "Light"],
+      "variables": [
+        { "name": "bg/primary",      "type": "COLOR", "values": { "Dark": "#09090D", "Light": "#F8F8FA" } },
+        { "name": "bg/secondary",    "type": "COLOR", "values": { "Dark": "#101014", "Light": "#F0F0F2" } },
+        { "name": "bg/tertiary",     "type": "COLOR", "values": { "Dark": "#17171D", "Light": "#E8E8EA" } },
+        { "name": "bg/elevated",     "type": "COLOR", "values": { "Dark": "#1E1E26", "Light": "#FFFFFF" } },
+
+        { "name": "surface/card",       "type": "COLOR", "values": { "Dark": "#17171D", "Light": "#FFFFFF" } },
+        { "name": "surface/cardHover",  "type": "COLOR", "values": { "Dark": "#1E1E26", "Light": "#F8F8FA" } },
+        { "name": "surface/input",      "type": "COLOR", "values": { "Dark": "#1E1E26", "Light": "#F0F0F2" } },
+
+        { "name": "text/primary",    "type": "COLOR", "values": { "Dark": "#F0F0F2", "Light": "#09090D" } },
+        { "name": "text/secondary",  "type": "COLOR", "values": { "Dark": "#8E8E96", "Light": "#5B5B63" } },
+        { "name": "text/muted",      "type": "COLOR", "values": { "Dark": "#5A5A64", "Light": "#8A8A90" } },
+        { "name": "text/accent",     "type": "COLOR", "values": { "Dark": "#80F5D2", "Light": "#128079" } },
+
+        { "name": "border/subtle",   "type": "COLOR", "values": { "Dark": "rgba(255,255,255,0.04)", "Light": "#E8E8EA" } },
+        { "name": "border/default",  "type": "COLOR", "values": { "Dark": "rgba(255,255,255,0.06)", "Light": "#B9B9BD" } },
+        { "name": "border/accent",   "type": "COLOR", "values": { "Dark": "#80F5D2", "Light": "#31C3A2" } },
+
+        { "name": "accent/primary",       "type": "COLOR", "values": { "Dark": "#80F5D2", "Light": "#31C3A2" } },
+        { "name": "accent/primaryHover",  "type": "COLOR", "values": { "Dark": "#A5F8E0", "Light": "#1FA88A" } },
+        { "name": "accent/primaryMuted",  "type": "COLOR", "values": { "Dark": "rgba(128,245,210,0.12)", "Light": "rgba(49,195,162,0.08)" } },
+        { "name": "accent/secondary",     "type": "COLOR", "values": { "Dark": "#31C3A2", "Light": "#128079" } },
+
+        { "name": "status/success",     "type": "COLOR", "values": { "Dark": "#80F5D2", "Light": "#31C3A2" } },
+        { "name": "status/warning",     "type": "COLOR", "values": { "Dark": "#FFD166", "Light": "#FF9800" } },
+        { "name": "status/error",       "type": "COLOR", "values": { "Dark": "#FF6B6B", "Light": "#F44336" } },
+        { "name": "status/info",        "type": "COLOR", "values": { "Dark": "#40C4FF", "Light": "#0288D1" } }
+      ]
+    }
+  ]
+}

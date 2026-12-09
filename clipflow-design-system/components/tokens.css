@@ -1,0 +1,203 @@
+/* ============================================================
+   ClipFlow AI Design System — CSS Custom Properties
+   Streamlabs Brand: Mint Green on Dark Neutral
+   Generated from tokens/colors.json + tokens/primitives.json
+   ============================================================ */
+
+:root {
+  /* ── Primitive Colors: Neutral ── */
+  --cf-neutral-50:  #E8E8EA;
+  --cf-neutral-100: #B9B9BD;
+  --cf-neutral-200: #8A8A90;
+  --cf-neutral-300: #5B5B63;
+  --cf-neutral-400: #3D3D44;
+  --cf-neutral-500: #2A2A30;
+  --cf-neutral-600: #1E1E26;
+  --cf-neutral-700: #17171D;
+  --cf-neutral-800: #101014;
+  --cf-neutral-900: #09090D;
+  --cf-neutral-950: #050508;
+
+  /* ── Primitive Colors: Mint ── */
+  --cf-mint-50:  #EDFDF7;
+  --cf-mint-100: #C8F9E8;
+  --cf-mint-200: #A5F8E0;
+  --cf-mint-300: #80F5D2;
+  --cf-mint-400: #5AE8BE;
+  --cf-mint-500: #31C3A2;
+  --cf-mint-600: #1FA88A;
+  --cf-mint-700: #128079;
+  --cf-mint-800: #0A5C57;
+  --cf-mint-900: #053D39;
+
+  /* ── Primitive Colors: Teal ── */
+  --cf-teal-400: #26A69A;
+  --cf-teal-500: #009688;
+
+  /* ── Primitive Colors: Coral ── */
+  --cf-coral-400: #FF6B4D;
+  --cf-coral-500: #FF4D3A;
+
+  /* ── Semantic: Backgrounds ── */
+  --cf-bg-primary:   var(--cf-neutral-900);
+  --cf-bg-secondary: var(--cf-neutral-800);
+  --cf-bg-tertiary:  var(--cf-neutral-700);
+  --cf-bg-elevated:  var(--cf-neutral-600);
+  --cf-bg-overlay:   rgba(5, 5, 8, 0.70);
+  --cf-bg-scrim:     rgba(5, 5, 8, 0.85);
+
+  /* ── Semantic: Surfaces ── */
+  --cf-surface-card:       var(--cf-neutral-700);
+  --cf-surface-card-hover: var(--cf-neutral-600);
+  --cf-surface-input:      var(--cf-neutral-600);
+  --cf-surface-input-focus:var(--cf-neutral-500);
+
+  /* ── Semantic: Text ── */
+  --cf-text-primary:   #F0F0F2;
+  --cf-text-secondary: #8E8E96;
+  --cf-text-muted:     #5A5A64;
+  --cf-text-inverse:   var(--cf-neutral-900);
+  --cf-text-accent:    var(--cf-mint-300);
+  --cf-text-on-accent: #09090D;
+
+  /* ── Semantic: Borders ── */
+  --cf-border-subtle: rgba(255,255,255,0.04);
+  --cf-border-default:rgba(255,255,255,0.06);
+  --cf-border-strong: rgba(255,255,255,0.10);
+  --cf-border-accent: var(--cf-mint-300);
+  --cf-border-focus:  var(--cf-mint-200);
+
+  /* ── Semantic: Accent ── */
+  --cf-accent-primary:       var(--cf-mint-300);
+  --cf-accent-primary-hover: var(--cf-mint-200);
+  --cf-accent-primary-muted: rgba(128, 245, 210, 0.12);
+  --cf-accent-secondary:       var(--cf-mint-500);
+  --cf-accent-secondary-hover: var(--cf-mint-400);
+  --cf-accent-secondary-muted: rgba(49, 195, 162, 0.15);
+
+  /* ── Semantic: Status ── */
+  --cf-status-success:      #80F5D2;
+  --cf-status-success-muted:rgba(128, 245, 210, 0.15);
+  --cf-status-warning:      #FFD166;
+  --cf-status-warning-muted:rgba(255, 209, 102, 0.15);
+  --cf-status-error:        #FF6B6B;
+  --cf-status-error-muted:  rgba(255, 107, 107, 0.15);
+  --cf-status-info:         #40C4FF;
+  --cf-status-info-muted:   rgba(64, 196, 255, 0.15);
+
+  /* ── Gradients ── */
+  --cf-gradient-primary:  linear-gradient(135deg, var(--cf-mint-300), var(--cf-mint-500));
+  --cf-gradient-warm:     linear-gradient(135deg, var(--cf-mint-200), var(--cf-mint-700));
+  --cf-gradient-surface:  linear-gradient(180deg, var(--cf-neutral-800), var(--cf-neutral-950));
+  --cf-gradient-glow:     radial-gradient(circle at 50% 50%, rgba(128,245,210,0.20), transparent 70%);
+
+  /* ── Spacing ── */
+  --cf-space-0:  0px;
+  --cf-space-1:  2px;
+  --cf-space-2:  4px;
+  --cf-space-3:  6px;
+  --cf-space-4:  8px;
+  --cf-space-5:  10px;
+  --cf-space-6:  12px;
+  --cf-space-8:  16px;
+  --cf-space-10: 20px;
+  --cf-space-12: 24px;
+  --cf-space-16: 32px;
+  --cf-space-20: 40px;
+  --cf-space-24: 48px;
+  --cf-space-32: 64px;
+  --cf-space-40: 80px;
+
+  /* ── Border Radius ── */
+  --cf-radius-none: 0px;
+  --cf-radius-xs:   2px;
+  --cf-radius-sm:   4px;
+  --cf-radius-md:   8px;
+  --cf-radius-lg:   12px;
+  --cf-radius-xl:   16px;
+  --cf-radius-2xl:  20px;
+  --cf-radius-3xl:  24px;
+  --cf-radius-full: 9999px;
+
+  /* ── Sizing ── */
+  --cf-size-icon-xs:  12px;
+  --cf-size-icon-sm:  16px;
+  --cf-size-icon-md:  20px;
+  --cf-size-icon-lg:  24px;
+  --cf-size-icon-xl:  32px;
+  --cf-size-avatar-xs:24px;
+  --cf-size-avatar-sm:32px;
+  --cf-size-avatar-md:40px;
+  --cf-size-avatar-lg:56px;
+  --cf-size-avatar-xl:72px;
+  --cf-size-control-sm:28px;
+  --cf-size-control-md:36px;
+  --cf-size-control-lg:44px;
+  --cf-size-control-xl:52px;
+
+  /* ── Typography ── */
+  --cf-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --cf-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  --cf-text-2xs: 10px;
+  --cf-text-xs:  11px;
+  --cf-text-sm:  12px;
+  --cf-text-md:  13px;
+  --cf-text-base:14px;
+  --cf-text-lg:  16px;
+  --cf-text-xl:  18px;
+  --cf-text-2xl: 22px;
+  --cf-text-3xl: 28px;
+  --cf-text-4xl: 36px;
+  --cf-text-5xl: 48px;
+
+  --cf-weight-light:    300;
+  --cf-weight-regular:  400;
+  --cf-weight-medium:   500;
+  --cf-weight-semibold: 600;
+  --cf-weight-bold:     700;
+  --cf-weight-extrabold:800;
+
+  --cf-leading-tight:   1.2;
+  --cf-leading-snug:    1.3;
+  --cf-leading-normal:  1.5;
+  --cf-leading-relaxed: 1.6;
+
+  --cf-tracking-tighter:-0.02em;
+  --cf-tracking-tight:  -0.01em;
+  --cf-tracking-normal: 0em;
+  --cf-tracking-wide:   0.025em;
+  --cf-tracking-wider:  0.05em;
+  --cf-tracking-widest: 0.1em;
+
+  /* ── Shadows ── */
+  --cf-shadow-sm:  0 2px 8px rgba(0,0,0,0.25);
+  --cf-shadow-md:  0 4px 16px -2px rgba(0,0,0,0.35);
+  --cf-shadow-lg:  0 8px 32px -4px rgba(0,0,0,0.45);
+  --cf-shadow-xl:  0 16px 48px -8px rgba(0,0,0,0.55);
+  --cf-shadow-glow:0 0 24px rgba(128,245,210,0.30);
+  --cf-shadow-glow-soft:0 0 16px rgba(128,245,210,0.15);
+
+  /* ── Motion ── */
+  --cf-duration-instant:  50ms;
+  --cf-duration-fast:     100ms;
+  --cf-duration-normal:   200ms;
+  --cf-duration-slow:     300ms;
+  --cf-duration-slower:   500ms;
+  --cf-duration-entrance: 400ms;
+
+  --cf-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --cf-ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --cf-ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --cf-ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cf-ease-bounce:  cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ── Z-Index ── */
+  --cf-z-base:     0;
+  --cf-z-dropdown: 10;
+  --cf-z-sticky:   20;
+  --cf-z-overlay:  30;
+  --cf-z-modal:    40;
+  --cf-z-toast:    50;
+  --cf-z-tooltip:  60;
+}

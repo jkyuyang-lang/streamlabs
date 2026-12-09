@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipFlow by Streamlabs — Design Challenge Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #09090D;
+  --bg-card: #101014;
+  --border: rgba(255,255,255,0.05);
+  --text: #ECEDF0;
+  --text-secondary: #7B7D8B;
+  --text-muted: #454654;
+  --accent: #80F5D2;
+  --teal: #31C3A2;
+  --teal-dark: #128079;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* Nav */
+.slide-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 16px 48px; background: rgba(9,9,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+.slide-nav-logo { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; }
+.slide-nav-links { display: flex; gap: 8px; }
+.slide-nav-links a { font-size: 12px; color: var(--text-secondary); text-decoration: none; padding: 6px 14px; border-radius: 100px; transition: all 0.2s; }
+.slide-nav-links a:hover, .slide-nav-links a.active { color: var(--accent); background: rgba(128,245,210,0.08); }
+
+/* Slides */
+.slide { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 100px 48px 80px; }
+.slide-inner { max-width: 960px; width: 100%; }
+
+/* Cover */
+.cover { text-align: center; }
+.cover-badge { display: inline-block; padding: 6px 16px; border-radius: 100px; background: rgba(128,245,210,0.08); border: 1px solid rgba(128,245,210,0.15); font-size: 12px; color: var(--accent); font-weight: 500; margin-bottom: 32px; letter-spacing: 0.03em; }
+.cover h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 16px; }
+.cover h1 span { background: linear-gradient(135deg, var(--accent), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cover p { font-size: 20px; color: var(--text-secondary); max-width: 560px; margin: 0 auto 40px; line-height: 1.5; }
+.cover-meta { font-size: 13px; color: var(--text-muted); }
+
+/* Section headers */
+.section-num { font-size: 12px; color: var(--teal); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.slide-inner h2 { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.2; }
+.slide-inner .subtitle { font-size: 17px; color: var(--text-secondary); margin-bottom: 40px; max-width: 640px; }
+
+/* Cards grid */
+.card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+.card-icon { font-size: 24px; margin-bottom: 14px; }
+.card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+.card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.card-accent { border-color: rgba(128,245,210,0.15); background: linear-gradient(135deg, rgba(18,128,121,0.08), rgba(49,195,162,0.04)); }
+
+/* Flow diagram */
+.flow { display: flex; align-items: center; gap: 0; margin-bottom: 40px; flex-wrap: wrap; justify-content: center; }
+.flow-step { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; min-width: 120px; text-align: center; }
+.flow-step.active { border-color: rgba(128,245,210,0.3); background: rgba(128,245,210,0.06); }
+.flow-step-icon { font-size: 20px; }
+.flow-step-label { font-size: 13px; font-weight: 600; }
+.flow-step-sub { font-size: 11px; color: var(--text-muted); }
+.flow-arrow { font-size: 18px; color: var(--text-muted); padding: 0 6px; }
+
+/* Principles list */
+.principle { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border); }
+.principle:first-child { padding-top: 0; }
+.principle:last-child { border-bottom: none; }
+.principle-num { font-size: 28px; font-weight: 700; color: var(--teal); min-width: 40px; }
+.principle h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.principle p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+/* Table */
+.tradeoff-table { width: 100%; border-collapse: collapse; }
+.tradeoff-table th { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.tradeoff-table td { padding: 16px; font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid var(--border); line-height: 1.5; vertical-align: top; }
+.tradeoff-table td:first-child { color: var(--text); font-weight: 500; min-width: 180px; }
+
+/* Metrics */
+.metric-row { display: flex; gap: 16px; margin-bottom: 16px; }
+.metric { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.metric-value { font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.metric-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.metric-desc { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.timeline-item { position: relative; padding-bottom: 28px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before { content: ''; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--teal); background: var(--bg); }
+.timeline-item h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.timeline-item p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.timeline-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 100px; background: rgba(128,245,210,0.08); color: var(--accent); margin-bottom: 6px; }
+
+/* Divider */
+.divider { width: 48px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--teal-dark), var(--teal)); margin-bottom: 32px; }
+
+/* States grid */
+.state-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 32px; }
+.state-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.state-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.state-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.state-card.error { border-color: rgba(255,107,107,0.2); }
+.state-card.error .state-label { color: #FF6B6B; }
+
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="slide-nav">
+  <div class="slide-nav-logo"><img src="../assets/streamlabs-logo-white.svg" alt="Streamlabs" style="height: 18px; width: auto; opacity: 0.9;"></div>
+  <div class="slide-nav-links">
+    <a href="#cover">Intro</a>
+    <a href="#problem">Problem</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#ai-model">AI Model</a>
+    <a href="#tradeoffs">Trade-offs</a>
+    <a href="#systems">Systems</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#future">Future</a>
+  </div>
+</nav>
+
+<!-- SLIDE 1: Cover -->
+<section class="slide" id="cover">
+  <div class="slide-inner cover">
+    <div class="cover-badge">Product Design Challenge</div>
+    <h1>From raw clip to<br><span>shareable video</span><br>in minutes</h1>
+    <p>ClipFlow is a desktop-first AI-powered editor for short-form video. AI acts as a collaborator at every step — from understanding your intent to suggesting edits you can trust and refine.</p>
+    <div class="cover-meta">Jung Kyu Yang &middot; December 2026</div>
+  </div>
+</section>
+
+<!-- SLIDE 2: Problem Framing -->
+<section class="slide" id="problem">
+  <div class="slide-inner">
+    <div class="section-num">01 &mdash; Problem Framing</div>
+    <h2>The gap between "great footage" and "great content"</h2>
+    <p class="subtitle">Casual creators have good raw material but face a steep editing cliff. The tools are either too complex or too limiting.</p>
+
+    <div class="card-grid" style="margin-bottom: 40px;">
+      <div class="card">
+
+        <h3>Target User</h3>
+        <p>Semi-professional creators — streamers, vloggers, gaming content creators. They value speed and quality but aren't trained editors. They know what they want but struggle with how to get there.</p>
+      </div>
+      <div class="card">
+
+        <h3>Core Insight</h3>
+        <p>The biggest drop-off happens between "I have footage" and "I have a polished clip." Users don't need more features — they need an intelligent assistant that understands their intent and reduces decision fatigue.</p>
+      </div>
+      <div class="card">
+
+        <h3>Key Assumption</h3>
+        <p>Users will trust AI suggestions if they can preview results before committing, understand why AI made a choice, and easily undo or refine any change. Transparency builds trust.</p>
+      </div>
+      <div class="card">
+
+        <h3>Scope Decision</h3>
+        <p>Rather than designing every feature broadly, I focused on one strong end-to-end loop: onboard with intent, edit with AI collaboration, refine with control, and export with smart metadata.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-num" style="margin-bottom: 16px;">The Core Loop</div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-step-label">Onboard</div><div class="flow-step-sub">Set intent & vibe</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step"><div class="flow-step-label">Import</div><div class="flow-step-sub">Footage or record</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step active"><div class="flow-step-label">Edit</div><div class="flow-step-sub">AI + manual tools</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step"><div class="flow-step-label">Refine</div><div class="flow-step-sub">Control & iterate</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step"><div class="flow-step-label">Export</div><div class="flow-step-sub">Smart metadata</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: Key Design Decisions -->
+<section class="slide" id="decisions">
+  <div class="slide-inner">
+    <div class="section-num">02 &mdash; Key Design Decisions</div>
+    <h2>Five principles that shaped the product</h2>
+    <p class="subtitle">Every decision was filtered through one question: does this make the user faster and more confident?</p>
+
+    <div class="principle">
+      <div class="principle-num">1</div>
+      <div>
+        <h3>Intent-first onboarding</h3>
+        <p>Before the editor even loads, users tell AI what they're making — a talking head clip, a highlight reel, a tutorial. This isn't a form; it's a creative brief that primes every AI suggestion downstream. The "Set the vibe" step uses quick-pick presets with a free-form text area so users can be as specific or vague as they want.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">2</div>
+      <div>
+        <h3>AI as a collaborator, not a black box</h3>
+        <p>Every mode panel has a contextual AI insight ("I detected speech throughout and some background wind noise...") that explains what AI sees and what it recommends. This builds trust by showing the AI's reasoning. Quick-action chips let users apply suggestions in one click, while the free-text input handles anything custom.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">3</div>
+      <div>
+        <h3>Before/after for every AI edit</h3>
+        <p>AI edits are never destructive. Every suggestion is previewed inline with a before/after toggle so users can see exactly what changed. Apply or reject with one click. This reduces the fear of "AI messing up my video" and encourages experimentation.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">4</div>
+      <div>
+        <h3>Progressive disclosure of complexity</h3>
+        <p>The AI Assist tab is the default landing for new users — it surfaces high-impact suggestions (smart trim, add captions, background music). Power users can switch to individual mode panels (Text, Audio, Effects, Captions, Crop) for granular control. AI stays present in every mode, but it's the assistant, not the driver.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">5</div>
+      <div>
+        <h3>AI extends through the full loop</h3>
+        <p>AI doesn't stop at editing. On the export screen, it generates optimized titles, descriptions, and hashtags per platform. Even metadata is a creative output that AI can accelerate. The user always has the final say — every generated field is editable with an "AI Suggest" button to regenerate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: AI Interaction Model -->
+<section class="slide" id="ai-model">
+  <div class="slide-inner">
+    <div class="section-num">03 &mdash; AI Interaction Model</div>
+    <h2>Three layers of AI interaction</h2>
+    <p class="subtitle">Users interact with AI through intent, suggestions, and refinement — each layer gives more control.</p>
+
+    <div class="card-grid card-grid-3">
+      <div class="card card-accent">
+
+        <h3>Layer 1: Intent Input</h3>
+        <p><strong>When:</strong> Onboarding "Set the vibe" step<br><br>
+        <strong>How:</strong> Quick-pick presets (Talking Head, Highlight Reel, Tutorial, Vlog) + free-form text brief<br><br>
+        <strong>Why:</strong> Primes all downstream AI suggestions. A "hype montage" gets different music, cuts, and pacing than a "chill tutorial."</p>
+      </div>
+      <div class="card card-accent">
+
+        <h3>Layer 2: Contextual Suggestions</h3>
+        <p><strong>When:</strong> Every mode panel in the editor<br><br>
+        <strong>How:</strong> Teal insight card explains what AI detected + quick-action chips for one-click actions + conversational input for custom requests<br><br>
+        <strong>Why:</strong> AI proactively surfaces what's relevant to the current task without overwhelming.</p>
+      </div>
+      <div class="card card-accent">
+
+        <h3>Layer 3: Control & Refinement</h3>
+        <p><strong>When:</strong> After any AI edit is applied<br><br>
+        <strong>How:</strong> Before/after preview, intensity sliders, undo/regenerate, editable outputs (captions, metadata, style)<br><br>
+        <strong>Why:</strong> Users stay in control. AI proposes, human disposes. Every output is a starting point, not a final answer.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <div class="divider"></div>
+      <div class="section-num" style="margin-bottom: 16px;">How AI Outputs Are Presented</div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Inline in the panel</h3>
+          <p>AI suggestions appear as cards in the right panel — Smart Trim, Add Captions, Background Music, Stronger Hook. Each shows what it does and why, with an "Apply" button. No modal interruptions.</p>
+        </div>
+        <div class="card">
+          <h3>Conversational chat</h3>
+          <p>The AI Assist tab includes a full chat interface. Users can type natural language ("make it more dramatic", "cut the first 5 seconds") and AI responds with actionable edits that apply to the timeline.</p>
+        </div>
+        <div class="card">
+          <h3>Mode-specific insights</h3>
+          <p>Each tool panel shows a teal AI insight card with analysis specific to that mode — detected speech, lighting quality, subject tracking, caption confidence scores. This shows AI is "watching" the content, not guessing.</p>
+        </div>
+        <div class="card">
+          <h3>Generated metadata</h3>
+          <p>On export, AI generates platform-optimized titles, descriptions, and hashtags. Each field has an "AI Suggest" button to regenerate. Tags animate in one by one to show the generation process.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: Trade-offs -->
+<section class="slide" id="tradeoffs">
+  <div class="slide-inner">
+    <div class="section-num">04 &mdash; Trade-offs</div>
+    <h2>What I chose, what I skipped, and why</h2>
+    <p class="subtitle">With a focused scope, every inclusion meant an exclusion. Here's the reasoning.</p>
+
+    <table class="tradeoff-table">
+      <thead>
+        <tr>
+          <th>Decision</th>
+          <th>Chose</th>
+          <th>Over</th>
+          <th>Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Onboarding model</td>
+          <td>Multi-step wizard with vibe brief</td>
+          <td>Jump straight to editor</td>
+          <td>Upfront intent makes every AI suggestion better. 30 seconds of setup saves minutes of manual editing.</td>
+        </tr>
+        <tr>
+          <td>AI placement</td>
+          <td>Per-mode AI in every panel</td>
+          <td>Single AI-only tab</td>
+          <td>AI should be contextual to the task at hand. Users shouldn't have to switch modes to get AI help.</td>
+        </tr>
+        <tr>
+          <td>Panel layout</td>
+          <td>Draggable right panel (dock to bottom)</td>
+          <td>Fixed sidebar</td>
+          <td>Different workflows need different layouts. Timeline-heavy work benefits from a bottom dock; quick edits work better with a side panel.</td>
+        </tr>
+        <tr>
+          <td>AI edit application</td>
+          <td>Preview before commit</td>
+          <td>Auto-apply with undo</td>
+          <td>Preview builds trust. Auto-apply feels fast but creates anxiety. Users need to see what changes before committing.</td>
+        </tr>
+        <tr>
+          <td>Export metadata</td>
+          <td>AI-generated but fully editable</td>
+          <td>Manual-only fields</td>
+          <td>Metadata is the last mile that most creators can skip. AI generates a starting point; the user edits to fit their voice.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 48px;">
+      <div class="divider"></div>
+      <div class="section-num" style="margin-bottom: 16px;">What I'd Explore Next</div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Template system</h3>
+          <p>Let users save and share editing templates. AI could suggest templates based on content type and past behavior.</p>
+        </div>
+        <div class="card">
+          <h3>Usability testing & validation</h3>
+          <p>Run jobs-to-be-done interviews and task completion studies to validate the AI interaction model. Measure where users hesitate, skip, or abandon — and iterate on those friction points.</p>
+        </div>
+        <div class="card">
+          <h3>Requirements & iteration planning</h3>
+          <p>Partner with PM to define requirements for each iteration cycle, prioritize the backlog based on user research findings, and align on success criteria before moving to high-fidelity design.</p>
+        </div>
+        <div class="card">
+          <h3>Design system in Figma</h3>
+          <p>Use Figma MCP to connect the prototype's design system to Figma with local variables and component libraries. Enable design refinements with tokens that sync between code and design tools.</p>
+        </div>
+        <div class="card">
+          <h3>Design-to-code parity</h3>
+          <p>Work with engineering to establish a shared component and pattern repository that both design and engineering pull from — ensuring 1:1 parity between Figma components and production code.</p>
+        </div>
+        <div class="card">
+          <h3>Design system governance</h3>
+          <p>Define a process and workflow for all designers to load the design system, use the component library, and push updates to the shared repository. Establish review and versioning standards to keep design and code in sync.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: System Thinking -->
+<section class="slide" id="systems">
+  <div class="slide-inner">
+    <div class="section-num">05 &mdash; System Thinking</div>
+    <h2>States, edge cases, and error handling</h2>
+    <p class="subtitle">A polished product handles the unhappy paths as gracefully as the happy ones.</p>
+
+    <div class="state-grid">
+      <div class="state-card">
+        <div class="state-label">Empty State</div>
+        <p><strong>No projects yet:</strong> The import screen shows a prominent dropzone with encouraging copy and a "Browse" CTA. Recent projects grid is hidden until the user has at least one project.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-label">Loading State</div>
+        <p><strong>AI processing:</strong> Input field shows "Processing..." with chips dimmed. No spinner modals — the UI remains interactive. Users can continue browsing other panels while AI works.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-label">Confidence State</div>
+        <p><strong>AI uncertainty:</strong> When caption confidence is below 80%, those segments are highlighted for review. AI doesn't hide its uncertainty — it flags it, building trust.</p>
+      </div>
+      <div class="state-card error">
+        <div class="state-label">Error State</div>
+        <p><strong>AI failure:</strong> If AI can't process a request, the insight card updates with a friendly explanation and manual alternatives. Never a dead end — always a fallback path.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-label">Drag & Drop</div>
+        <p><strong>Import feedback:</strong> Dropzone border animates to accent color with glow on drag-over. Supported formats shown. Invalid files get an inline error — not a modal dialog.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-label">Panel Docking</div>
+        <p><strong>Layout persistence:</strong> When the right panel is dragged to the bottom dock, layout adapts — sections wrap horizontally, AI assist becomes a right column. Position is remembered across sessions.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-label">Export Progress</div>
+        <p><strong>Multi-step feedback:</strong> Export shows a progress bar with named steps (Applying effects, Rendering, Encoding, Finalizing). Users see exactly where in the pipeline they are.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-label">Onboarding Branching</div>
+        <p><strong>Skip behavior:</strong> Every step has Back and Skip. Skipping the vibe step means AI uses generic suggestions. Skipping import leads directly to the editor with a prompt to add footage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: Measuring Success -->
+<section class="slide" id="metrics">
+  <div class="slide-inner">
+    <div class="section-num">06 &mdash; Measuring Success</div>
+    <h2>How we'd know this is working</h2>
+    <p class="subtitle">Metrics tied to the core value proposition: faster creation, higher confidence, better output.</p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-value">&lt; 5 min</div>
+        <div class="metric-label">Time to First Export</div>
+        <div class="metric-desc">From opening the app to exporting a finished clip. The north star metric for speed.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">&gt; 70%</div>
+        <div class="metric-label">AI Suggestion Accept Rate</div>
+        <div class="metric-desc">Percentage of AI suggestions users apply. High = relevant, useful suggestions. Low = AI is noisy.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">&gt; 60%</div>
+        <div class="metric-label">Export Completion Rate</div>
+        <div class="metric-desc">Users who reach the editor and actually export. Measures whether the tool delivers on its promise.</div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-value">&lt; 2</div>
+        <div class="metric-label">AI Regenerations per Edit</div>
+        <div class="metric-desc">How many times users regenerate an AI output. Low = AI gets it right early. High = needs tuning.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">&gt; 40%</div>
+        <div class="metric-label">Vibe Brief Completion</div>
+        <div class="metric-desc">Users who fill in the creative brief during onboarding. Measures engagement with intent-first flow.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3+</div>
+        <div class="metric-label">Sessions per Week</div>
+        <div class="metric-desc">Repeat usage. Are creators coming back? This is the ultimate retention signal.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <div class="divider"></div>
+      <div class="section-num" style="margin-bottom: 16px;">Qualitative Signals</div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Trust calibration</h3>
+          <p>Do users preview AI edits before applying, or do they trust enough to apply directly? The ratio shifts as trust builds over time — track this trajectory per user.</p>
+        </div>
+        <div class="card">
+          <h3>AI input evolution</h3>
+          <p>Do users start with presets and graduate to custom prompts? This signals growing comfort with AI as a collaborator, not just a preset machine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: Future Iterations -->
+<section class="slide" id="future">
+  <div class="slide-inner">
+    <div class="section-num">07 &mdash; Future Iterations</div>
+    <h2>Where ClipFlow goes next</h2>
+    <p class="subtitle">The foundation is built for a single-clip AI editor. Here's how it scales.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-tag">Near Term</div>
+        <h3>AI learning from user behavior</h3>
+        <p>Track which suggestions users accept vs. reject. Over time, AI adapts its recommendations per user — if someone always rejects music suggestions, deprioritize them. Personal AI that gets smarter.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-tag">Near Term</div>
+        <h3>Direct social publishing</h3>
+        <p>Connect TikTok, Instagram, and YouTube accounts. One-click publish with platform-specific formatting, scheduling, and analytics. Close the loop from creation to distribution.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-tag">Medium Term</div>
+        <h3>Template marketplace</h3>
+        <p>Creators share editing templates (transitions, caption styles, color grades). AI recommends templates based on content analysis. Creators earn from popular templates.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-tag">Medium Term</div>
+        <h3>Multi-clip & series editing</h3>
+        <p>Manage multiple clips as a series. AI maintains consistent branding, intros, and style across episodes. Batch processing for content calendars.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-tag">Long Term</div>
+        <h3>AI content strategy</h3>
+        <p>AI analyzes a creator's past performance and suggests what to create next — optimal length, trending topics, posting times. Move from editing assistant to creative strategist.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-tag">Long Term</div>
+        <h3>Real-time collaborative editing</h3>
+        <p>Multiple creators or editors work on the same project. AI mediates conflicts, suggests consensus edits, and maintains version history.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: Closing -->
+<section class="slide" id="close">
+  <div class="slide-inner cover">
+    <div class="cover-badge">Thank You</div>
+    <h1>AI that earns trust<br>by showing <span>its work</span></h1>
+    <p>ClipFlow's core thesis: AI should explain what it sees, suggest what it thinks, and let the creator decide. Every interaction is designed to build confidence — not replace creativity.</p>
+    <div class="cover-meta">
+      <a href="index.html" style="color: var(--accent); text-decoration: none;">View the interactive prototype &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<script>
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('.slide[id]');
+const navLinks = document.querySelectorAll('.slide-nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+
+</body>
+</html>

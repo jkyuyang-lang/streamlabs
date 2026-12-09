@@ -1,0 +1,224 @@
+{
+  "$schema": "https://raw.githubusercontent.com/figma/code-connect/main/schema.json",
+  "components": [
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "Button",
+      "importPath": "@components/Button",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": {
+            "Primary": "primary",
+            "Secondary": "secondary",
+            "Ghost": "ghost",
+            "Danger": "danger",
+            "Gradient": "gradient"
+          }
+        },
+        "size": {
+          "type": "enum",
+          "figmaProp": "Size",
+          "values": { "Small": "sm", "Medium": "md", "Large": "lg" }
+        },
+        "disabled": { "type": "boolean", "figmaProp": "Disabled" },
+        "loading": { "type": "boolean", "figmaProp": "Loading" },
+        "children": { "type": "string", "figmaProp": "Label" }
+      },
+      "example": "<Button variant=\"{{variant}}\" size=\"{{size}}\">{{children}}</Button>"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "Card",
+      "importPath": "@components/Card",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": {
+            "Default": "default",
+            "Elevated": "elevated",
+            "Outlined": "outlined",
+            "Gradient": "gradient",
+            "Glass": "glass"
+          }
+        },
+        "padding": {
+          "type": "enum",
+          "figmaProp": "Padding",
+          "values": { "None": "none", "Small": "sm", "Medium": "md", "Large": "lg" }
+        }
+      },
+      "example": "<Card variant=\"{{variant}}\" padding=\"{{padding}}\">...</Card>"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "Avatar",
+      "importPath": "@components/Avatar",
+      "props": {
+        "size": {
+          "type": "enum",
+          "figmaProp": "Size",
+          "values": { "XS": "xs", "SM": "sm", "MD": "md", "LG": "lg", "XL": "xl" }
+        },
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": { "Image": "image", "Initials": "initials", "Icon": "icon" }
+        },
+        "ring": { "type": "boolean", "figmaProp": "Ring" },
+        "status": {
+          "type": "enum",
+          "figmaProp": "Status",
+          "values": { "None": null, "Online": "online", "Offline": "offline", "Busy": "busy", "Away": "away" }
+        }
+      },
+      "example": "<Avatar size=\"{{size}}\" variant=\"{{variant}}\" ring={{{ring}}} />"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "Badge",
+      "importPath": "@components/Badge",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": {
+            "Default": "default", "Accent": "accent", "Success": "success",
+            "Warning": "warning", "Error": "error", "Info": "info", "Gradient": "gradient"
+          }
+        },
+        "dot": { "type": "boolean", "figmaProp": "Dot" },
+        "children": { "type": "string", "figmaProp": "Label" }
+      },
+      "example": "<Badge variant=\"{{variant}}\" dot={{{dot}}}>{{children}}</Badge>"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "Input",
+      "importPath": "@components/Input",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": { "Default": "default", "Filled": "filled", "Ghost": "ghost" }
+        },
+        "inputSize": {
+          "type": "enum",
+          "figmaProp": "Size",
+          "values": { "Small": "sm", "Medium": "md", "Large": "lg" }
+        },
+        "label": { "type": "string", "figmaProp": "Label" },
+        "placeholder": { "type": "string", "figmaProp": "Placeholder" },
+        "error": { "type": "string", "figmaProp": "Error" }
+      },
+      "example": "<Input variant=\"{{variant}}\" inputSize=\"{{inputSize}}\" label=\"{{label}}\" />"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "Toggle",
+      "importPath": "@components/Toggle",
+      "props": {
+        "size": {
+          "type": "enum",
+          "figmaProp": "Size",
+          "values": { "Small": "sm", "Medium": "md" }
+        },
+        "checked": { "type": "boolean", "figmaProp": "On" },
+        "disabled": { "type": "boolean", "figmaProp": "Disabled" },
+        "label": { "type": "string", "figmaProp": "Label" }
+      },
+      "example": "<Toggle size=\"{{size}}\" label=\"{{label}}\" />"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "IconButton",
+      "importPath": "@components/IconButton",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": { "Default": "default", "Ghost": "ghost", "Accent": "accent", "Glass": "glass" }
+        },
+        "size": {
+          "type": "enum",
+          "figmaProp": "Size",
+          "values": { "Small": "sm", "Medium": "md", "Large": "lg" }
+        },
+        "active": { "type": "boolean", "figmaProp": "Active" }
+      },
+      "example": "<IconButton variant=\"{{variant}}\" size=\"{{size}}\"><Icon /></IconButton>"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "ProgressBar",
+      "importPath": "@components/ProgressBar",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": { "Default": "default", "Gradient": "gradient", "Success": "success" }
+        },
+        "size": {
+          "type": "enum",
+          "figmaProp": "Size",
+          "values": { "Small": "sm", "Medium": "md", "Large": "lg" }
+        },
+        "value": { "type": "number", "figmaProp": "Value" }
+      },
+      "example": "<ProgressBar variant=\"{{variant}}\" value={{{value}}} />"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "Chip",
+      "importPath": "@components/Chip",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "figmaProp": "Variant",
+          "values": { "Default": "default", "Accent": "accent", "Gradient": "gradient", "Outline": "outline" }
+        },
+        "selected": { "type": "boolean", "figmaProp": "Selected" },
+        "removable": { "type": "boolean", "figmaProp": "Removable" },
+        "children": { "type": "string", "figmaProp": "Label" }
+      },
+      "example": "<Chip variant=\"{{variant}}\" selected={{{selected}}}>{{children}}</Chip>"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "ResizeHandle",
+      "importPath": "@components/ResizeHandle",
+      "props": {
+        "direction": {
+          "type": "enum",
+          "figmaProp": "Direction",
+          "values": { "Horizontal": "horizontal", "Vertical": "vertical" }
+        }
+      },
+      "example": "<ResizeHandle direction=\"{{direction}}\" onResize={(delta) => {}} />"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "DragHandle",
+      "importPath": "@components/DragHandle",
+      "props": {
+        "direction": {
+          "type": "enum",
+          "figmaProp": "Direction",
+          "values": { "Horizontal": "horizontal", "Vertical": "vertical" }
+        }
+      },
+      "example": "<DragHandle direction=\"{{direction}}\" onDragStart={(e) => {}} />"
+    },
+    {
+      "figmaNodeId": "REPLACE_WITH_FIGMA_NODE_ID",
+      "component": "DropZone",
+      "importPath": "@components/DropZone",
+      "props": {
+        "visible": { "type": "boolean", "figmaProp": "Visible" }
+      },
+      "example": "<DropZone visible={{{visible}}} />"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+name: Sync Design Tokens
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tokens/**'
+      - 'components/tokens.css'
+  workflow_dispatch:
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build CSS tokens
+        run: npm run tokens:build
+
+      - name: Validate token JSON
+        run: |
+          node -e "
+            const c = require('./tokens/colors.json');
+            const p = require('./tokens/primitives.json');
+            const f = require('./tokens/figma-variables.json');
+            console.log('colors.json: OK (' + Object.keys(c.color.primitive).length + ' scales)');
+            console.log('primitives.json: OK (' + Object.keys(p).length + ' categories)');
+            console.log('figma-variables.json: OK (' + f.collections.length + ' collections, ' +
+              f.collections.reduce((a, c) => a + c.variables.length, 0) + ' variables)');
+          "
+
+      - name: Sync to Figma (optional)
+        if: env.FIGMA_ACCESS_TOKEN != '' && env.FIGMA_FILE_KEY != ''
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+          FIGMA_FILE_KEY: ${{ secrets.FIGMA_FILE_KEY }}
+        run: npm run tokens:figma
+
+      - name: Commit built tokens (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tokens/tokens.built.css
+          git diff --cached --quiet || git commit -m "chore: rebuild CSS tokens from JSON"
+          git push || true

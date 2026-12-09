@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streamlabs - Short-Form Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ==================== SCREEN 1: ONBOARDING ==================== -->
+<div id="screen-import" class="screen active">
+  <div class="onboarding">
+
+    <!-- WELCOME -->
+    <div class="ob-step active" data-ob="welcome">
+      <div class="ob-content">
+        <img src="../assets/streamlabs-bug.svg" alt="" class="ob-logo">
+        <h1 class="ob-title">Welcome to Streamlabs</h1>
+        <p class="ob-subtitle">AI-powered clips from your content in seconds</p>
+        <div class="ob-actions">
+          <button class="ob-btn-social" onclick="obGo('choose')">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M17 9.19C17 8.56 16.94 7.95 16.84 7.36H9V10.84H13.44C13.24 11.97 12.59 12.93 11.62 13.57V15.82H14.44C16.09 14.3 17 12 17 9.19Z" fill="#4285F4"/><path d="M9 18C11.43 18 13.47 17.19 14.44 15.82L11.62 13.57C10.81 14.1 9.78 14.42 9 14.42C6.66 14.42 4.68 12.88 3.96 10.79H1.05V13.11C2.55 16.08 5.55 18 9 18Z" fill="#34A853"/><path d="M3.96 10.79C3.78 10.26 3.68 9.69 3.68 9.1C3.68 8.51 3.78 7.94 3.96 7.41V5.09H1.05C0.38 6.42 0 7.92 0 9.5C0 11.08 0.38 12.58 1.05 13.91L3.96 10.79Z" fill="#FBBC05"/><path d="M9 3.58C10.32 3.58 11.51 4.04 12.45 4.93L14.49 2.89C13.03 1.52 11.09 0.68 9 0.68C5.55 0.68 2.55 2.6 1.05 5.57L3.96 7.89C4.68 5.8 6.66 3.58 9 3.58Z" fill="#EA4335"/></svg>
+            Continue with Google
+          </button>
+          <button class="ob-btn-social" onclick="obGo('choose')">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5.67 0C2.54 0 0 2.54 0 5.67V12.33C0 15.46 2.54 18 5.67 18H12.33C15.46 18 18 15.46 18 12.33V5.67C18 2.54 15.46 0 12.33 0H5.67ZM13.5 4.5L10.78 6.42C9.69 7.19 8.31 7.19 7.22 6.42L4.5 4.5H13.5ZM13.5 13.5H4.5V6.75L7.97 9.19C8.59 9.63 9.41 9.63 10.03 9.19L13.5 6.75V13.5Z" fill="#9146FF"/></svg>
+            Continue with Twitch
+          </button>
+          <button class="ob-btn-social" onclick="obGo('login')">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="#F0F0F2" stroke-width="1.5"/><path d="M2 6L9 11L16 6" stroke="#F0F0F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Continue with Email
+          </button>
+        </div>
+        <div class="ob-alt-link">New here? <button onclick="obGo('signup')">Create an account</button></div>
+      </div>
+    </div>
+
+    <!-- EMAIL LOGIN -->
+    <div class="ob-step" data-ob="login">
+      <div class="ob-nav"><button class="ob-back" onclick="obGo('welcome')">&#8592; Back</button></div>
+      <div class="ob-content">
+        <h1 class="ob-title">Sign in</h1>
+        <p class="ob-subtitle">Welcome back — let's get creating</p>
+        <div class="ob-form">
+          <input type="email" class="ob-input" placeholder="Email address">
+          <input type="password" class="ob-input" placeholder="Password">
+          <button class="btn-primary ob-continue" onclick="obGo('choose')">Sign In</button>
+        </div>
+        <div class="ob-alt-link">No account? <button onclick="obGo('signup')">Sign up</button></div>
+      </div>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="ob-step" data-ob="signup">
+      <div class="ob-nav"><button class="ob-back" onclick="obGo('welcome')">&#8592; Back</button></div>
+      <div class="ob-content">
+        <h1 class="ob-title">Create your account</h1>
+        <p class="ob-subtitle">Start making clips in under a minute</p>
+        <div class="ob-form">
+          <input type="text" class="ob-input" placeholder="Display name">
+          <input type="email" class="ob-input" placeholder="Email address">
+          <input type="password" class="ob-input" placeholder="Password">
+          <button class="btn-primary ob-continue" onclick="obGo('choose')">Create Account</button>
+        </div>
+        <div class="ob-alt-link">Already have an account? <button onclick="obGo('login')">Sign in</button></div>
+      </div>
+    </div>
+
+    <!-- CHOOSE: Edit or Record -->
+    <div class="ob-step" data-ob="choose">
+      <div class="ob-nav">
+        <button class="ob-back" onclick="obGo('welcome')">&#8592; Back</button>
+        <button class="ob-skip-btn" onclick="obGo('import')">Skip</button>
+      </div>
+      <div class="ob-content">
+        <h1 class="ob-title">What do you want to create?</h1>
+        <p class="ob-subtitle">Pick one — you can always switch later</p>
+        <div class="ob-choices">
+          <button class="ob-choice" onclick="selectObChoice(this, 'clip')" data-type="clip">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="4" width="22" height="15" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M11 9L17 12.5L11 16V9Z" fill="currentColor"/><path d="M9 19V23M19 19V23M5 23H23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <strong>Edit a Clip</strong>
+            <span>Upload footage and let AI edit it</span>
+          </button>
+          <button class="ob-choice" onclick="selectObChoice(this, 'record')" data-type="record">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="5.5" fill="#FF4D3A"/></svg>
+            <strong>Record New</strong>
+            <span>Screen, camera, or both</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI VIBE -->
+    <div class="ob-step" data-ob="vibe">
+      <div class="ob-nav">
+        <button class="ob-back" onclick="obGo('choose')">&#8592; Back</button>
+        <button class="ob-skip-btn" onclick="obGo('import')">Skip</button>
+      </div>
+      <div class="ob-content">
+        <h1 class="ob-title">Set the vibe</h1>
+        <p class="ob-subtitle">Tell AI what you're going for</p>
+        <div class="ob-vibe-card">
+          <textarea id="ai-brief-input" class="ob-brief-input" placeholder="e.g. &quot;Hype montage of my best stream moments with beat drops on the kills&quot;" rows="3"></textarea>
+          <div class="ob-vibe-presets">
+            <span class="ob-preset-label">Quick picks</span>
+            <div class="ob-content-types">
+              <button class="ob-type-chip" onclick="selectContentType(this, 'talking-head')">Talking Head</button>
+              <button class="ob-type-chip" onclick="selectContentType(this, 'montage')">Highlight Reel</button>
+              <button class="ob-type-chip" onclick="selectContentType(this, 'tutorial')">Tutorial</button>
+              <button class="ob-type-chip" onclick="selectContentType(this, 'vlog')">Vlog</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary ob-continue" onclick="obGo('import')">Continue</button>
+      </div>
+    </div>
+
+    <!-- IMPORT FOOTAGE -->
+    <div class="ob-step" data-ob="import">
+      <div class="ob-nav">
+        <button class="ob-back" onclick="obGo('vibe')">&#8592; Back</button>
+        <button class="ob-skip-btn" onclick="goToEditor()">Skip</button>
+      </div>
+      <div class="ob-content ob-content-wide">
+        <h1 class="ob-title">Drop your footage</h1>
+        <p class="ob-subtitle">Drag a file here or browse your computer</p>
+        <div class="ob-dropzone" id="dropzone">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+            <path d="M24 14V30M18 20L24 14L30 20" stroke="#80F5D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+            <path d="M10 34V38C10 39.1046 10.8954 40 12 40H36C37.1046 40 38 39.1046 38 38V34" stroke="#80F5D2" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
+          </svg>
+          <span class="ob-drop-label">MP4, MOV, WebM &middot; Up to 10 min</span>
+          <button class="btn-primary" id="btn-browse" onclick="goToAnalyze()">Browse Files</button>
+        </div>
+        <div class="ob-recent">
+          <p class="ob-recent-label">Or pick up where you left off</p>
+          <div class="recent-grid">
+            <div class="recent-card" onclick="openProject('../assets/istockphoto-1715328586-640_adpp_is.mp4', 'Beach Vlog Edit')">
+              <div class="recent-thumb"><video src="../assets/istockphoto-1715328586-640_adpp_is.mp4" muted loop playsinline></video></div>
+              <div class="recent-info"><span class="recent-name">Beach Vlog Edit</span><span class="recent-date">2 hours ago</span></div>
+            </div>
+            <div class="recent-card" onclick="openProject('../assets/istockphoto-1715289115-640_adpp_is.mp4', 'Product Review #3')">
+              <div class="recent-thumb"><video src="../assets/istockphoto-1715289115-640_adpp_is.mp4" muted loop playsinline></video></div>
+              <div class="recent-info"><span class="recent-name">Product Review #3</span><span class="recent-date">Yesterday</span></div>
+            </div>
+            <div class="recent-card" onclick="openProject('../assets/istockphoto-1265220754-640_adpp_is.mp4', 'Dance Challenge')">
+              <div class="recent-thumb"><video src="../assets/istockphoto-1265220754-640_adpp_is.mp4" muted loop playsinline></video></div>
+              <div class="recent-info"><span class="recent-name">Dance Challenge</span><span class="recent-date">3 days ago</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECORD SETUP -->
+    <div class="ob-step" data-ob="record">
+      <div class="ob-nav">
+        <button class="ob-back" onclick="obGo('choose')">&#8592; Back</button>
+      </div>
+      <div class="ob-content">
+        <h1 class="ob-title">Set up your recording</h1>
+        <p class="ob-subtitle">Choose what to capture</p>
+        <div class="ob-choices ob-choices-3">
+          <button class="ob-choice ob-choice-sm" onclick="selectObChoice(this, 'screen')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 17V20M16 17V20M6 20H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <strong>Screen</strong>
+          </button>
+          <button class="ob-choice ob-choice-sm" onclick="selectObChoice(this, 'camera')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            <strong>Camera</strong>
+          </button>
+          <button class="ob-choice ob-choice-sm" onclick="selectObChoice(this, 'both')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="1" y="3" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="17" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="17" r="1.5" fill="currentColor"/></svg>
+            <strong>Both</strong>
+          </button>
+        </div>
+        <button class="btn-primary ob-continue" onclick="goToAnalyze()">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="margin-right:8px"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3" fill="#FF4D3A"/></svg>
+          Start Recording
+        </button>
+      </div>
+    </div>
+
+    <!-- Step dots -->
+    <div class="ob-dots" id="ob-dots"></div>
+
+  </div>
+</div>
+
+<!-- ==================== SCREEN 1.5: AI ANALYSIS ==================== -->
+<div id="screen-analyze" class="screen">
+  <nav class="top-bar">
+    <div class="logo">
+      <img src="../assets/streamlabs-logo-white.svg" alt="Streamlabs" class="streamlabs-logo">
+    </div>
+  </nav>
+  <div class="analyze-container">
+    <div class="analyze-preview">
+      <div class="analyze-video-placeholder">
+        <div class="video-mock-analyze"></div>
+      </div>
+    </div>
+    <div class="analyze-status">
+      <div class="analyze-spinner"></div>
+      <h2 id="analyze-title">Analyzing your clip...</h2>
+      <p id="analyze-subtitle">AI is scanning for scenes, speech, and key moments</p>
+      <div class="analyze-steps">
+        <div class="analyze-step done" id="step-1">
+          <div class="step-check">&#10003;</div>
+          <span>Detecting scenes &amp; cuts</span>
+        </div>
+        <div class="analyze-step active" id="step-2">
+          <div class="step-spinner-sm"></div>
+          <span>Transcribing speech</span>
+        </div>
+        <div class="analyze-step" id="step-3">
+          <div class="step-dot"></div>
+          <span>Identifying key moments</span>
+        </div>
+        <div class="analyze-step" id="step-4">
+          <div class="step-dot"></div>
+          <span>Generating edit suggestions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SCREEN 2: EDITOR ==================== -->
+<div id="screen-editor" class="screen">
+  <!-- Editor Top Bar -->
+  <nav class="editor-top-bar">
+    <div class="editor-top-left">
+      <button class="btn-icon btn-bug" onclick="goToImport()" title="Back to projects">
+        <img src="../assets/streamlabs-bug.svg" alt="Home" class="bug-icon">
+      </button>
+      <span class="project-name" contenteditable="true">Beach Vlog Edit</span>
+    </div>
+    <div class="editor-top-center">
+      <button class="btn-icon" title="Undo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 7H12C13.6569 7 15 8.34315 15 10C15 11.6569 13.6569 13 12 13H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 4L4 7L7 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn-icon" title="Redo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M14 7H6C4.34315 7 3 8.34315 3 10C3 11.6569 4.34315 13 6 13H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 4L14 7L11 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="separator"></div>
+      <div class="aspect-toggle">
+        <button class="aspect-btn active" data-ratio="9:16">9:16</button>
+        <button class="aspect-btn" data-ratio="1:1">1:1</button>
+        <button class="aspect-btn" data-ratio="16:9">16:9</button>
+      </div>
+    </div>
+    <div class="editor-top-right">
+      <button class="btn-ghost" onclick="goToExport()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-right:6px"><path d="M8 2V10M4 6L8 2L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Export
+      </button>
+    </div>
+  </nav>
+
+  <div class="editor-body" id="editor-body">
+    <!-- Drop indicator for panel docking -->
+    <div class="drop-indicator" id="drop-indicator"></div>
+    <!-- Left: Tools Panel -->
+    <div class="tools-panel">
+      <button class="tool-btn active" data-tool="ai" onclick="switchTool(this, 'ai')">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M11 6V11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>AI Assist</span>
+      </button>
+      <button class="tool-btn" data-tool="text" onclick="switchTool(this, 'text')">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 6H17M11 6V17M8 17H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Text</span>
+      </button>
+      <button class="tool-btn" data-tool="audio" onclick="switchTool(this, 'audio')">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 9V13M9 7V15M12 5V17M15 8V14M18 10V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Audio</span>
+      </button>
+      <button class="tool-btn" data-tool="effects" onclick="switchTool(this, 'effects')">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L13.09 7.26L19 8.27L14.5 12.14L15.82 18.02L11 15.27L6.18 18.02L7.5 12.14L3 8.27L8.91 7.26L11 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>Effects</span>
+      </button>
+      <button class="tool-btn" data-tool="captions" onclick="switchTool(this, 'captions')">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 12H10M6 15H16M12 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Captions</span>
+      </button>
+      <button class="tool-btn" data-tool="crop" onclick="switchTool(this, 'crop')">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 2V16H20M2 6H16V20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Crop</span>
+      </button>
+    </div>
+
+    <!-- Center: Preview + Timeline -->
+    <div class="editor-center">
+      <!-- Video Preview -->
+      <div class="preview-area">
+        <div class="preview-container" id="preview-container">
+          <div class="video-preview" id="video-preview">
+            <!-- Simulated video frame -->
+            <div class="video-frame">
+              <div class="video-scene" id="video-scene">
+                <video class="scene-video" id="scene-video" muted loop playsinline></video>
+                <div class="scene-bg" id="scene-bg"></div>
+                <div class="caption-overlay" id="caption-overlay" style="display:none">
+                  <span class="caption-text" id="caption-text">Looking for the best spot!</span>
+                </div>
+                <div class="effect-overlay" id="effect-overlay"></div>
+                <!-- Inline before/after comparison -->
+                <div class="ba-inline" id="ba-inline" style="display:none">
+                  <div class="ba-inline-before" id="ba-inline-before">
+                    <div class="ba-inline-label">Before</div>
+                  </div>
+                  <div class="ba-inline-after" id="ba-inline-after">
+                    <div class="ba-inline-label">After</div>
+                  </div>
+                  <div class="ba-inline-divider" id="ba-inline-divider">
+                    <div class="ba-inline-grip"></div>
+                  </div>
+                  <div class="ba-inline-info" id="ba-inline-info">
+                    <div class="ba-inline-title" id="ba-inline-title">Smart Trim Applied</div>
+                    <div class="ba-inline-desc" id="ba-inline-desc">Removed 12s of dead air</div>
+                    <div class="ba-inline-actions">
+                      <button class="btn-ghost-sm" onclick="closeBaInline()">Undo</button>
+                      <button class="btn-primary-sm" onclick="closeBaInline()">Keep Changes</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Playback controls -->
+            <div class="playback-bar">
+              <button class="play-btn" id="play-btn" onclick="togglePlay()">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 3L15 9L5 15V3Z" fill="currentColor"/></svg>
+              </button>
+              <span class="timecode" id="timecode">00:03 / 00:47</span>
+              <div class="volume-control">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6H5L9 2V14L5 10H2V6Z" fill="currentColor" opacity="0.6"/><path d="M12 4C13.3 5.3 14 7.1 14 9C14 10.9 13.3 12.7 12 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline resize handle -->
+      <div class="resize-handle-h" id="timeline-resize-handle"></div>
+      <!-- Timeline -->
+      <div class="timeline-area" id="timeline-area">
+        <div class="timeline-toolbar">
+          <div class="timeline-zoom">
+            <button class="btn-icon-sm">-</button>
+            <span>Fit</span>
+            <button class="btn-icon-sm">+</button>
+          </div>
+          <div class="timeline-actions">
+            <button class="btn-icon-sm" title="Split at playhead">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1V13M3 4L7 1L11 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button class="btn-icon-sm" title="Delete segment">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 4H12M5 4V2H9V4M3 4V12C3 12.5523 3.44772 13 4 13H10C10.5523 13 11 12.5523 11 12V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="timeline-tracks">
+          <!-- Playhead -->
+          <div class="playhead" id="playhead" style="left: 15%">
+            <div class="playhead-handle"></div>
+            <div class="playhead-line"></div>
+          </div>
+          <!-- Time ruler -->
+          <div class="time-ruler">
+            <span>0:00</span><span>0:10</span><span>0:20</span><span>0:30</span><span>0:40</span><span>0:47</span>
+          </div>
+          <!-- Video track -->
+          <div class="track">
+            <div class="track-label">Video</div>
+            <div class="track-content">
+              <div class="clip video-clip" style="left:0;width:100%">
+                <div class="clip-waveform">
+                  <div class="scene-marker" style="left:0%;width:22%" data-scene="1">
+                    <span class="scene-label">Intro</span>
+                  </div>
+                  <div class="scene-marker" style="left:22%;width:30%" data-scene="2">
+                    <span class="scene-label">Walking</span>
+                  </div>
+                  <div class="scene-marker scene-highlight" style="left:52%;width:25%" data-scene="3">
+                    <span class="scene-label">Beach reveal</span>
+                    <span class="ai-badge">AI Pick</span>
+                  </div>
+                  <div class="scene-marker" style="left:77%;width:23%" data-scene="4">
+                    <span class="scene-label">Sunset</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Audio track -->
+          <div class="track">
+            <div class="track-label">Audio</div>
+            <div class="track-content">
+              <div class="clip audio-clip" style="left:0;width:100%">
+                <div class="audio-waveform"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Music track -->
+          <div class="track" id="music-track" style="display:none">
+            <div class="track-label">Music</div>
+            <div class="track-content">
+              <div class="clip music-clip" style="left:0;width:100%">
+                <span class="music-label">Tropical Breeze - Chill Lo-fi</span>
+              </div>
+            </div>
+          </div>
+          <!-- Captions track -->
+          <div class="track" id="captions-track" style="display:none">
+            <div class="track-label">Captions</div>
+            <div class="track-content">
+              <div class="clip caption-clip" style="left:5%;width:18%"><span>Hey everyone!</span></div>
+              <div class="clip caption-clip" style="left:25%;width:25%"><span>Check this out...</span></div>
+              <div class="clip caption-clip" style="left:52%;width:22%"><span>Look at this view!</span></div>
+              <div class="clip caption-clip" style="left:78%;width:20%"><span>Amazing sunset</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel resize handle -->
+    <div class="resize-handle-v" id="right-panel-resize-handle"></div>
+    <!-- Right: Properties / AI Panel -->
+    <div class="right-panel" id="right-panel">
+      <div class="panel-drag-handle" id="panel-drag-handle" title="Drag to reposition">
+        <div class="drag-dots"><span></span><span></span><span></span></div>
+      </div>
+      <!-- AI Assist Panel (default) -->
+      <div class="panel-content" id="panel-ai">
+        <div class="panel-header">
+          <h3>AI Assistant</h3>
+          <div class="ai-status-dot"></div>
+        </div>
+
+        <!-- AI Suggestions -->
+        <div class="ai-suggestions" id="ai-suggestions">
+          <div class="suggestion-header">
+            <span class="suggestion-label">Suggestions for your clip</span>
+          </div>
+          <div class="suggestion-card" onclick="applySuggestion('trim')">
+            <div class="suggestion-icon trim-icon">&#9986;</div>
+            <div class="suggestion-body">
+              <strong>Smart Trim</strong>
+              <p>Remove 12s of dead air and pauses. Keep the energy up.</p>
+            </div>
+            <button class="btn-apply">Apply</button>
+          </div>
+          <div class="suggestion-card" onclick="applySuggestion('captions')">
+            <div class="suggestion-icon caption-icon">&#128172;</div>
+            <div class="suggestion-body">
+              <strong>Add Captions</strong>
+              <p>Auto-generated captions with animated style. 93% of viewers watch on mute.</p>
+            </div>
+            <button class="btn-apply">Apply</button>
+          </div>
+          <div class="suggestion-card" onclick="applySuggestion('music')">
+            <div class="suggestion-icon music-icon">&#127925;</div>
+            <div class="suggestion-body">
+              <strong>Add Background Music</strong>
+              <p>Chill lo-fi track that matches your clip's vibe. Beat-synced cuts.</p>
+            </div>
+            <button class="btn-apply">Apply</button>
+          </div>
+          <div class="suggestion-card" onclick="applySuggestion('hook')">
+            <div class="suggestion-icon hook-icon">&#127919;</div>
+            <div class="suggestion-body">
+              <strong>Stronger Hook</strong>
+              <p>Move the beach reveal to the first 2 seconds. Hook viewers instantly.</p>
+            </div>
+            <button class="btn-apply">Apply</button>
+          </div>
+        </div>
+
+        <!-- AI Chat / Prompt Input -->
+        <div class="ai-chat-area">
+          <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-msg system-msg">
+              <div class="ai-avatar">AI</div>
+              <div class="msg-bubble">
+                I've analyzed your clip. It has great energy! I found 4 scenes and detected speech throughout. Want me to suggest some edits?
+              </div>
+            </div>
+          </div>
+          <div class="ai-input-area">
+            <input type="text" id="ai-input" placeholder="Ask AI anything... (e.g., 'make it more dramatic')" onkeydown="if(event.key==='Enter')sendAIMessage()">
+            <button class="btn-send" onclick="sendAIMessage()">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9L16 2L9 16L8 10L2 9Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Panel -->
+      <div class="panel-content" id="panel-text" style="display:none">
+        <div class="panel-scroll">
+          <div class="panel-header"><h3>Text &amp; Titles</h3></div>
+          <div class="panel-section">
+            <label>Style Presets</label>
+            <div class="text-presets">
+              <button class="text-preset active" onclick="selectTextPreset(this)">
+                <div class="preset-preview bold-preset">BOLD</div>
+                <span>Impact</span>
+              </button>
+              <button class="text-preset" onclick="selectTextPreset(this)">
+                <div class="preset-preview minimal-preset">minimal</div>
+                <span>Clean</span>
+              </button>
+              <button class="text-preset" onclick="selectTextPreset(this)">
+                <div class="preset-preview glow-preset">Glow</div>
+                <span>Neon</span>
+              </button>
+              <button class="text-preset" onclick="selectTextPreset(this)">
+                <div class="preset-preview retro-preset">Retro</div>
+                <span>Vintage</span>
+              </button>
+            </div>
+          </div>
+          <div class="panel-section">
+            <label>Text Content</label>
+            <textarea class="text-input" placeholder="Enter your text...">Beach Day Vibes</textarea>
+          </div>
+          <div class="panel-section">
+            <label>Animation</label>
+            <div class="animation-options">
+              <button class="anim-btn active">Fade In</button>
+              <button class="anim-btn">Type</button>
+              <button class="anim-btn">Bounce</button>
+              <button class="anim-btn">Slide</button>
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:12px;padding:0 16px">Add to Timeline</button>
+        </div>
+        <div class="panel-ai-resize" onmousedown="startAIResize(event, this)"><div class="panel-ai-resize-bar"></div></div>
+        <div class="panel-ai-assist">
+          <div class="panel-ai-insight">I spotted 3 great moments for text overlays — your intro, the reveal at 0:12, and the closing shot. Want me to add titles?</div>
+          <div class="panel-ai-assist-header"><span class="ai-sparkle">&#10024;</span> AI Suggest</div>
+          <div class="panel-ai-chips">
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'text')">Generate title text</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'text')">Add lower third</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'text')">Animate all text</button>
+          </div>
+          <div class="panel-ai-input-row">
+            <input type="text" class="panel-ai-input" placeholder="e.g. &quot;Add a bold intro title that matches my vibe&quot;" onkeydown="if(event.key==='Enter')sendPanelAI(this)">
+            <button class="btn-send-sm" onclick="sendPanelAI(this.previousElementSibling)">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M2 9L16 2L9 16L8 10L2 9Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Panel -->
+      <div class="panel-content" id="panel-audio" style="display:none">
+        <div class="panel-scroll">
+          <div class="panel-header"><h3>Audio &amp; Music</h3></div>
+          <div class="panel-section">
+            <label>AI Music Suggestions</label>
+            <div class="music-list">
+              <div class="music-item active-music">
+                <div class="music-play-sm">&#9654;</div>
+                <div class="music-info">
+                  <strong>Tropical Breeze</strong>
+                  <span>Chill Lo-fi &middot; 1:20</span>
+                </div>
+                <div class="music-match">98% match</div>
+              </div>
+              <div class="music-item">
+                <div class="music-play-sm">&#9654;</div>
+                <div class="music-info">
+                  <strong>Golden Hour</strong>
+                  <span>Acoustic &middot; 0:58</span>
+                </div>
+                <div class="music-match">91% match</div>
+              </div>
+              <div class="music-item">
+                <div class="music-play-sm">&#9654;</div>
+                <div class="music-info">
+                  <strong>Sunset Drive</strong>
+                  <span>Synthwave &middot; 1:05</span>
+                </div>
+                <div class="music-match">85% match</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-section">
+            <label>Volume Mix</label>
+            <div class="volume-slider-row">
+              <span>Original</span>
+              <input type="range" min="0" max="100" value="70" class="slider">
+              <span>70%</span>
+            </div>
+            <div class="volume-slider-row">
+              <span>Music</span>
+              <input type="range" min="0" max="100" value="30" class="slider">
+              <span>30%</span>
+            </div>
+          </div>
+          <div class="panel-section">
+            <label>AI Audio Enhance</label>
+            <div class="toggle-row">
+              <span>Remove background noise</span>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span>Normalize volume</span>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span>Beat-sync cuts</span>
+              <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="panel-ai-resize" onmousedown="startAIResize(event, this)"><div class="panel-ai-resize-bar"></div></div>
+        <div class="panel-ai-assist">
+          <div class="panel-ai-insight">I detected speech throughout and some background wind noise. A chill lo-fi track would complement the vibe perfectly.</div>
+          <div class="panel-ai-assist-header"><span class="ai-sparkle">&#10024;</span> AI Suggest</div>
+          <div class="panel-ai-chips">
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'audio')">Find matching music</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'audio')">Remove background noise</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'audio')">Sync cuts to beat</button>
+          </div>
+          <div class="panel-ai-input-row">
+            <input type="text" class="panel-ai-input" placeholder="e.g. &quot;Add upbeat music that builds energy&quot;" onkeydown="if(event.key==='Enter')sendPanelAI(this)">
+            <button class="btn-send-sm" onclick="sendPanelAI(this.previousElementSibling)">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M2 9L16 2L9 16L8 10L2 9Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Effects Panel -->
+      <div class="panel-content" id="panel-effects" style="display:none">
+        <div class="panel-scroll">
+        <div class="panel-header"><h3>Effects &amp; Filters</h3></div>
+        <div class="panel-section">
+          <label>Color Grading</label>
+          <div class="filter-grid">
+            <button class="filter-btn active-filter" onclick="selectFilter(this, 'none')">
+              <div class="filter-preview" style="background: linear-gradient(135deg, #17171D, #1E1E26)"></div>
+              <span>Original</span>
+            </button>
+            <button class="filter-btn" onclick="selectFilter(this, 'warm')">
+              <div class="filter-preview" style="background: linear-gradient(135deg, #80F5D2, #A5F8E0)"></div>
+              <span>Warm</span>
+            </button>
+            <button class="filter-btn" onclick="selectFilter(this, 'cool')">
+              <div class="filter-preview" style="background: linear-gradient(135deg, #128079, #31C3A2)"></div>
+              <span>Cool</span>
+            </button>
+            <button class="filter-btn" onclick="selectFilter(this, 'cinematic')">
+              <div class="filter-preview" style="background: linear-gradient(135deg, #09090D, #17171D)"></div>
+              <span>Cinema</span>
+            </button>
+            <button class="filter-btn" onclick="selectFilter(this, 'vintage')">
+              <div class="filter-preview" style="background: linear-gradient(135deg, #31C3A2, #128079)"></div>
+              <span>Vintage</span>
+            </button>
+            <button class="filter-btn" onclick="selectFilter(this, 'vibrant')">
+              <div class="filter-preview" style="background: linear-gradient(135deg, #80F5D2, #31C3A2)"></div>
+              <span>Vibrant</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel-section">
+          <label>AI Style Transfer</label>
+          <div class="style-input-row">
+            <input type="text" placeholder="Describe a style... (e.g., 'dreamy sunset glow')" class="style-prompt-input" id="style-prompt">
+            <button class="btn-primary-sm" onclick="generateStyle()">Generate</button>
+          </div>
+          <div class="generated-style" id="generated-style" style="display:none">
+            <div class="style-preview-bar">
+              <div class="style-swatch" style="background: linear-gradient(135deg, #80F5D2, #31C3A2, #128079)"></div>
+              <span>Dreamy Sunset Glow</span>
+            </div>
+            <div class="style-controls">
+              <div class="volume-slider-row">
+                <span>Intensity</span>
+                <input type="range" min="0" max="100" value="75" class="slider">
+                <span>75%</span>
+              </div>
+            </div>
+            <div class="style-actions">
+              <button class="btn-apply">Apply</button>
+              <button class="btn-ghost-sm">Regenerate</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-section">
+          <label>Transitions</label>
+          <div class="transition-options">
+            <button class="trans-btn active">Cut</button>
+            <button class="trans-btn">Fade</button>
+            <button class="trans-btn">Swipe</button>
+            <button class="trans-btn">Zoom</button>
+            <button class="trans-btn">Glitch</button>
+          </div>
+        </div>
+        </div>
+        <div class="panel-ai-resize" onmousedown="startAIResize(event, this)"><div class="panel-ai-resize-bar"></div></div>
+        <div class="panel-ai-assist">
+          <div class="panel-ai-insight">Your clip has warm natural lighting — a slight warm grade would enhance the golden tones. I'd also suggest a smooth zoom transition between scenes.</div>
+          <div class="panel-ai-assist-header"><span class="ai-sparkle">&#10024;</span> AI Suggest</div>
+          <div class="panel-ai-chips">
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'effects')">Auto color grade</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'effects')">Cinematic look</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'effects')">Match a reference style</button>
+          </div>
+          <div class="panel-ai-input-row">
+            <input type="text" class="panel-ai-input" placeholder="e.g. &quot;Give it a dreamy, warm sunset look&quot;" onkeydown="if(event.key==='Enter')sendPanelAI(this)">
+            <button class="btn-send-sm" onclick="sendPanelAI(this.previousElementSibling)">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M2 9L16 2L9 16L8 10L2 9Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Captions Panel -->
+      <div class="panel-content" id="panel-captions" style="display:none">
+        <div class="panel-scroll">
+        <div class="panel-header"><h3>Captions</h3></div>
+        <div class="panel-section">
+          <label>Caption Style</label>
+          <div class="caption-styles">
+            <button class="caption-style-btn active" onclick="selectCaptionStyle(this)">
+              <div class="cap-preview cap-bold">BOLD</div>
+              <span>TikTok</span>
+            </button>
+            <button class="caption-style-btn" onclick="selectCaptionStyle(this)">
+              <div class="cap-preview cap-minimal">Clean</div>
+              <span>Minimal</span>
+            </button>
+            <button class="caption-style-btn" onclick="selectCaptionStyle(this)">
+              <div class="cap-preview cap-karaoke">Karaoke</div>
+              <span>Highlight</span>
+            </button>
+            <button class="caption-style-btn" onclick="selectCaptionStyle(this)">
+              <div class="cap-preview cap-bounce">Pop</div>
+              <span>Animated</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel-section">
+          <label>Transcript</label>
+          <div class="transcript-editor" id="transcript-editor">
+            <div class="transcript-line" contenteditable="true">
+              <span class="ts">0:01</span> Hey everyone! Welcome back to my channel.
+            </div>
+            <div class="transcript-line" contenteditable="true">
+              <span class="ts">0:05</span> Today we're exploring this amazing beach.
+            </div>
+            <div class="transcript-line" contenteditable="true">
+              <span class="ts">0:12</span> Check this out, the water is so clear!
+            </div>
+            <div class="transcript-line" contenteditable="true">
+              <span class="ts">0:20</span> Look at this view, absolutely stunning.
+            </div>
+            <div class="transcript-line" contenteditable="true">
+              <span class="ts">0:30</span> And the sunset... just wow.
+            </div>
+          </div>
+          <div class="caption-actions">
+            <button class="btn-ghost-sm" onclick="regenerateCaptions()">Regenerate</button>
+            <button class="btn-primary-sm">Apply All</button>
+          </div>
+        </div>
+        <div class="panel-section">
+          <label>Position</label>
+          <div class="position-grid">
+            <button class="pos-btn">Top</button>
+            <button class="pos-btn active">Center</button>
+            <button class="pos-btn">Bottom</button>
+          </div>
+        </div>
+        </div>
+        <div class="panel-ai-resize" onmousedown="startAIResize(event, this)"><div class="panel-ai-resize-bar"></div></div>
+        <div class="panel-ai-assist">
+          <div class="panel-ai-insight">I transcribed 5 segments with 97% confidence. The bold TikTok style would work great — your speech is fast-paced and energetic.</div>
+          <div class="panel-ai-assist-header"><span class="ai-sparkle">&#10024;</span> AI Suggest</div>
+          <div class="panel-ai-chips">
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'captions')">Regenerate captions</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'captions')">Fix timing</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'captions')">Translate to Spanish</button>
+          </div>
+          <div class="panel-ai-input-row">
+            <input type="text" class="panel-ai-input" placeholder="e.g. &quot;Make captions more energetic with emoji&quot;" onkeydown="if(event.key==='Enter')sendPanelAI(this)">
+            <button class="btn-send-sm" onclick="sendPanelAI(this.previousElementSibling)">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M2 9L16 2L9 16L8 10L2 9Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crop Panel -->
+      <div class="panel-content" id="panel-crop" style="display:none">
+        <div class="panel-scroll">
+          <div class="panel-header"><h3>Crop &amp; Reframe</h3></div>
+          <div class="panel-section">
+            <label>AI Smart Reframe</label>
+            <p class="panel-desc">Automatically track and center the subject as the video plays.</p>
+            <div class="toggle-row">
+              <span>Auto-track subject</span>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span>Smooth motion</span>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="panel-section">
+            <label>Aspect Ratio</label>
+            <div class="ratio-options">
+              <button class="ratio-btn active">9:16<br><small>TikTok</small></button>
+              <button class="ratio-btn">1:1<br><small>Insta</small></button>
+              <button class="ratio-btn">16:9<br><small>YouTube</small></button>
+              <button class="ratio-btn">4:5<br><small>Feed</small></button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-ai-resize" onmousedown="startAIResize(event, this)"><div class="panel-ai-resize-bar"></div></div>
+        <div class="panel-ai-assist">
+          <div class="panel-ai-insight">I detected a person as the main subject — auto-tracking will keep them centered. Your clip is 16:9, perfect for reframing to 9:16 for TikTok.</div>
+          <div class="panel-ai-assist-header"><span class="ai-sparkle">&#10024;</span> AI Suggest</div>
+          <div class="panel-ai-chips">
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'crop')">Auto-reframe for TikTok</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'crop')">Track subject</button>
+            <button class="panel-ai-chip" onclick="panelAISuggest(this, 'crop')">Ken Burns effect</button>
+          </div>
+          <div class="panel-ai-input-row">
+            <input type="text" class="panel-ai-input" placeholder="e.g. &quot;Keep the speaker centered throughout&quot;" onkeydown="if(event.key==='Enter')sendPanelAI(this)">
+            <button class="btn-send-sm" onclick="sendPanelAI(this.previousElementSibling)">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M2 9L16 2L9 16L8 10L2 9Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SCREEN 3: EXPORT ==================== -->
+<div id="screen-export" class="screen">
+  <nav class="top-bar">
+    <div class="logo">
+      <button class="btn-bug" onclick="goToImport()"><img src="../assets/streamlabs-bug.svg" alt="Home" class="bug-icon"></button>
+    </div>
+    <div class="top-bar-actions">
+      <button class="btn-ghost" onclick="goToEditor()">Back to Editor</button>
+    </div>
+  </nav>
+
+  <div class="export-container">
+    <div class="export-preview-col">
+      <div class="export-preview">
+        <div class="video-frame export-frame">
+          <div class="video-scene">
+            <div class="scene-bg"></div>
+            <div class="caption-overlay" style="display:block">
+              <span class="caption-text">Look at this view!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="export-stats">
+        <div class="stat"><span class="stat-label">Duration</span><span class="stat-value">0:35</span></div>
+        <div class="stat"><span class="stat-label">Scenes</span><span class="stat-value">4</span></div>
+        <div class="stat"><span class="stat-label">AI Edits</span><span class="stat-value">7</span></div>
+      </div>
+    </div>
+
+    <div class="export-settings-col">
+      <h2>Export Your Video</h2>
+      <p class="export-desc">Ready to share! Choose your platform and quality settings.</p>
+
+      <div class="export-section">
+        <label>Platform</label>
+        <div class="platform-grid">
+          <button class="platform-btn active" onclick="selectPlatform(this)">
+            <span class="platform-icon">&#9654;</span>
+            <span>TikTok</span>
+            <small>9:16 &middot; 1080p</small>
+          </button>
+          <button class="platform-btn" onclick="selectPlatform(this)">
+            <span class="platform-icon">&#128247;</span>
+            <span>Reels</span>
+            <small>9:16 &middot; 1080p</small>
+          </button>
+          <button class="platform-btn" onclick="selectPlatform(this)">
+            <span class="platform-icon">&#9655;</span>
+            <span>Shorts</span>
+            <small>9:16 &middot; 1080p</small>
+          </button>
+          <button class="platform-btn" onclick="selectPlatform(this)">
+            <span class="platform-icon">&#128190;</span>
+            <span>Custom</span>
+            <small>Any format</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="export-section">
+        <label>Quality</label>
+        <div class="quality-options">
+          <button class="quality-btn">720p<br><small>Fast</small></button>
+          <button class="quality-btn active">1080p<br><small>Balanced</small></button>
+          <button class="quality-btn">4K<br><small>Best</small></button>
+        </div>
+      </div>
+
+      <div class="export-section">
+        <label>AI Enhancements</label>
+        <div class="toggle-row">
+          <span>Auto color correction</span>
+          <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>Upscale to target resolution</span>
+          <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>Stabilize footage</span>
+          <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+
+      <div class="export-section">
+        <label>AI-Generated Metadata</label>
+        <div class="metadata-fields">
+          <div class="meta-field">
+            <div class="meta-label-row">
+              <label class="meta-label">Title</label>
+              <button class="meta-ai-btn" onclick="generateMetaAI('title')"><span class="ai-sparkle">&#10024;</span> AI Suggest</button>
+            </div>
+            <input type="text" value="Beach Day Vibes - Hidden Gem!" class="meta-input" id="meta-title">
+          </div>
+          <div class="meta-field">
+            <div class="meta-label-row">
+              <label class="meta-label">Description</label>
+              <button class="meta-ai-btn" onclick="generateMetaAI('description')"><span class="ai-sparkle">&#10024;</span> AI Suggest</button>
+            </div>
+            <textarea class="meta-input meta-textarea" id="meta-description">Found the most amazing beach! Crystal clear water and the sunset was incredible. #beach #travel #sunset #vibes</textarea>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label-row">
+              <label class="meta-label">Hashtags</label>
+              <button class="meta-ai-btn" onclick="generateMetaAI('tags')"><span class="ai-sparkle">&#10024;</span> AI Suggest</button>
+            </div>
+            <div class="meta-tags" id="meta-tags">
+              <span class="tag">#beach</span>
+              <span class="tag">#travel</span>
+              <span class="tag">#sunset</span>
+              <span class="tag">#vibes</span>
+              <span class="tag">#ocean</span>
+              <span class="tag add-tag">+ Add</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Progress (hidden by default) -->
+      <div class="export-progress" id="export-progress" style="display:none">
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-label" id="progress-label">Rendering... 0%</div>
+        <div class="progress-steps">
+          <span class="prog-step done">Applying effects</span>
+          <span class="prog-step active">Rendering video</span>
+          <span class="prog-step">Encoding audio</span>
+          <span class="prog-step">Finalizing</span>
+        </div>
+      </div>
+
+      <!-- Export Complete (hidden by default) -->
+      <div class="export-complete" id="export-complete" style="display:none">
+        <div class="complete-icon">&#10003;</div>
+        <h3>Export Complete!</h3>
+        <p>Your video is ready to share</p>
+        <div class="share-buttons">
+          <button class="btn-primary">Save to Device</button>
+          <button class="btn-ghost">Copy Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="export-floating-bar">
+    <button class="btn-primary btn-export" id="btn-export" onclick="startExport()">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style="margin-right:8px"><path d="M9 2V12M5 8L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 13V15C2 15.5523 2.44772 16 3 16H15C15.5523 16 16 15.5523 16 15V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Export Video
+    </button>
+  </div>
+</div>
+
+<!-- Modal removed — before/after comparison is now inline in the video preview -->
+
+<script src="app.js"></script>
+</body>
+</html>

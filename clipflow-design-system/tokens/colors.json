@@ -1,0 +1,116 @@
+{
+  "color": {
+    "$type": "color",
+    "primitive": {
+      "neutral": {
+        "50":  { "$value": "#E8E8EA" },
+        "100": { "$value": "#B9B9BD" },
+        "200": { "$value": "#8A8A90" },
+        "300": { "$value": "#5B5B63" },
+        "400": { "$value": "#3D3D44" },
+        "500": { "$value": "#2A2A30" },
+        "600": { "$value": "#1E1E26" },
+        "700": { "$value": "#17171D" },
+        "800": { "$value": "#101014" },
+        "900": { "$value": "#09090D" },
+        "950": { "$value": "#050508" }
+      },
+      "mint": {
+        "50":  { "$value": "#EDFDF7" },
+        "100": { "$value": "#C8F9E8" },
+        "200": { "$value": "#A5F8E0" },
+        "300": { "$value": "#80F5D2" },
+        "400": { "$value": "#5AE8BE" },
+        "500": { "$value": "#31C3A2" },
+        "600": { "$value": "#1FA88A" },
+        "700": { "$value": "#128079" },
+        "800": { "$value": "#0A5C57" },
+        "900": { "$value": "#053D39" }
+      },
+      "teal": {
+        "50":  { "$value": "#E0F7F4" },
+        "100": { "$value": "#B2DFDB" },
+        "200": { "$value": "#80CBC4" },
+        "300": { "$value": "#4DB6AC" },
+        "400": { "$value": "#26A69A" },
+        "500": { "$value": "#009688" },
+        "600": { "$value": "#00897B" },
+        "700": { "$value": "#00796B" },
+        "800": { "$value": "#00695C" },
+        "900": { "$value": "#004D40" }
+      },
+      "coral": {
+        "50":  { "$value": "#FFF3F0" },
+        "100": { "$value": "#FFD9CF" },
+        "200": { "$value": "#FFB3A0" },
+        "300": { "$value": "#FF8A70" },
+        "400": { "$value": "#FF6B4D" },
+        "500": { "$value": "#FF4D3A" },
+        "600": { "$value": "#F44336" },
+        "700": { "$value": "#D32F2F" },
+        "800": { "$value": "#B71C1C" },
+        "900": { "$value": "#8B0000" }
+      },
+      "white": { "$value": "#FFFFFF" },
+      "black": { "$value": "#000000" },
+      "transparent": { "$value": "transparent" }
+    },
+    "semantic": {
+      "bg": {
+        "primary":    { "$value": "{color.primitive.neutral.900}" },
+        "secondary":  { "$value": "{color.primitive.neutral.800}" },
+        "tertiary":   { "$value": "{color.primitive.neutral.700}" },
+        "elevated":   { "$value": "{color.primitive.neutral.600}" },
+        "overlay":    { "$value": "rgba(5, 5, 8, 0.70)" },
+        "scrim":      { "$value": "rgba(5, 5, 8, 0.85)" }
+      },
+      "surface": {
+        "card":        { "$value": "{color.primitive.neutral.700}" },
+        "cardHover":   { "$value": "{color.primitive.neutral.600}" },
+        "input":       { "$value": "{color.primitive.neutral.600}" },
+        "inputFocus":  { "$value": "{color.primitive.neutral.500}" }
+      },
+      "text": {
+        "primary":     { "$value": "#F0F0F2" },
+        "secondary":   { "$value": "#8E8E96" },
+        "muted":       { "$value": "#5A5A64" },
+        "inverse":     { "$value": "{color.primitive.neutral.900}" },
+        "accent":      { "$value": "{color.primitive.mint.300}" },
+        "onAccent":    { "$value": "{color.primitive.neutral.900}" }
+      },
+      "border": {
+        "subtle":      { "$value": "rgba(255,255,255,0.04)" },
+        "default":     { "$value": "rgba(255,255,255,0.06)" },
+        "strong":      { "$value": "rgba(255,255,255,0.10)" },
+        "accent":      { "$value": "{color.primitive.mint.300}" },
+        "focus":       { "$value": "{color.primitive.mint.200}" }
+      },
+      "accent": {
+        "primary":     { "$value": "{color.primitive.mint.300}" },
+        "primaryHover": { "$value": "{color.primitive.mint.200}" },
+        "primaryMuted": { "$value": "rgba(128, 245, 210, 0.12)" },
+        "secondary":    { "$value": "{color.primitive.mint.500}" },
+        "secondaryHover": { "$value": "{color.primitive.mint.400}" },
+        "secondaryMuted": { "$value": "rgba(49, 195, 162, 0.15)" }
+      },
+      "status": {
+        "success":     { "$value": "#80F5D2" },
+        "successMuted": { "$value": "rgba(128, 245, 210, 0.15)" },
+        "warning":     { "$value": "#FFD166" },
+        "warningMuted": { "$value": "rgba(255, 209, 102, 0.15)" },
+        "error":       { "$value": "#FF6B6B" },
+        "errorMuted":  { "$value": "rgba(255, 107, 107, 0.15)" },
+        "info":        { "$value": "#40C4FF" },
+        "infoMuted":   { "$value": "rgba(64, 196, 255, 0.15)" }
+      },
+      "gradient": {
+        "primaryStart":  { "$value": "{color.primitive.mint.300}" },
+        "primaryEnd":    { "$value": "{color.primitive.mint.500}" },
+        "warmStart":     { "$value": "{color.primitive.mint.200}" },
+        "warmEnd":       { "$value": "{color.primitive.mint.700}" },
+        "surfaceStart":  { "$value": "{color.primitive.neutral.800}" },
+        "surfaceEnd":    { "$value": "{color.primitive.neutral.950}" }
+      }
+    }
+  }
+}
