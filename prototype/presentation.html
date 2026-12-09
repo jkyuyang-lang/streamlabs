@@ -38,6 +38,10 @@ body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); c
 .cover h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 16px; }
 .cover h1 span { background: linear-gradient(135deg, var(--accent), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .cover p { font-size: 20px; color: var(--text-secondary); max-width: 560px; margin: 0 auto 40px; line-height: 1.5; }
+.cover-links { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.cover-links a { font-size: 14px; color: var(--accent); text-decoration: none; padding: 8px 20px; border: 1px solid rgba(128,245,210,0.2); border-radius: 100px; transition: all 0.2s; }
+.cover-links a:hover { background: rgba(128,245,210,0.08); border-color: rgba(128,245,210,0.4); }
+.cover-links-dot { color: var(--text-muted); }
 .cover-meta { font-size: 13px; color: var(--text-muted); }
 
 /* Section headers */
@@ -130,6 +134,11 @@ body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); c
     <div class="cover-badge">Product Design Challenge</div>
     <h1>From raw clip to<br><span>shareable video</span><br>in minutes</h1>
     <p>ClipFlow is a desktop-first AI-powered editor for short-form video. AI acts as a collaborator at every step — from understanding your intent to suggesting edits you can trust and refine.</p>
+    <div class="cover-links">
+      <a href="https://streamlabsdesignchallenge.netlify.app/" target="_blank">Interactive Prototype</a>
+      <span class="cover-links-dot">&middot;</span>
+      <a href="https://bright-melba-62befa.netlify.app/" target="_blank">Design System</a>
+    </div>
     <div class="cover-meta">Jung Kyu Yang &middot; December 2026</div>
   </div>
 </section>
