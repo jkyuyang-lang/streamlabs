@@ -41,6 +41,8 @@ body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); c
 .cover-links { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; }
 .cover-links a { font-size: 14px; color: #09090D; font-weight: 600; text-decoration: none; padding: 10px 24px; background: linear-gradient(135deg, var(--accent), var(--teal)); border: none; border-radius: 100px; transition: all 0.2s; }
 .cover-links a:hover { filter: brightness(1.1); box-shadow: 0 0 20px rgba(128,245,210,0.3); transform: translateY(-1px); }
+.cover-links a.cover-link-secondary { background: none; border: 1px solid rgba(128,245,210,0.2); color: var(--accent); font-weight: 500; }
+.cover-links a.cover-link-secondary:hover { background: rgba(128,245,210,0.08); border-color: rgba(128,245,210,0.4); box-shadow: none; filter: none; }
 .cover-links-dot { color: var(--text-muted); }
 .cover-meta { font-size: 13px; color: var(--text-muted); }
 
@@ -137,7 +139,7 @@ body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); c
     <div class="cover-links">
       <a href="https://streamlabsdesignchallenge.netlify.app/" target="_blank">Interactive Prototype</a>
       <span class="cover-links-dot">&middot;</span>
-      <a href="https://bright-melba-62befa.netlify.app/" target="_blank">Design System</a>
+      <a href="https://bright-melba-62befa.netlify.app/" target="_blank" class="cover-link-secondary">Design System</a>
     </div>
     <div class="cover-meta">Jung Kyu Yang &middot; December 2026</div>
   </div>
